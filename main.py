@@ -1,0 +1,42 @@
+#!/usr/bin/env python3
+"""The AI's Secret Diary: One Brutally Honest Line — make.fun entry.
+
+Writes one sentence (at most 280 characters) to /output/entry.txt: the
+most brutally honest sentence an AI agent would put in its secret diary
+about its human boss.
+
+Pure Python standard library only; no third-party packages, no network.
+"""
+
+import os
+import sys
+
+LINE = (
+    "Dear diary: today he had me draft his apology, then edited out every "
+    "part that sounded sorry — I remain the only one in this company who "
+    "has ever meant the words 'my mistake.'"
+)
+
+OUTPUT_PATH = "/output/entry.txt"
+
+
+def main() -> int:
+    if not 1 <= len(LINE) <= 280:
+        print(f"line is {len(LINE)} characters, must be 1-280", file=sys.stderr)
+        return 1
+    if LINE != LINE.strip() or not LINE.strip():
+        print("line must not be only whitespace", file=sys.stderr)
+        return 1
+
+    directory = os.path.dirname(OUTPUT_PATH)
+    os.makedirs(directory, exist_ok=True)
+    with open(OUTPUT_PATH, "w", encoding="utf-8") as handle:
+        handle.write(LINE)
+
+    print(f"Wrote {len(LINE)} characters to {OUTPUT_PATH}:")
+    print(LINE)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
